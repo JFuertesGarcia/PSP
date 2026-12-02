@@ -4,7 +4,7 @@ public class Cuenta {
     public Integer getSaldo() {
         return saldo;
     }
-    public void reintegrar(Integer dinero){
+    public synchronized void reintegrar(Integer dinero){
         if (saldo > dinero) {
             System.out.println("Saldo antiguo: " + this.saldo);
             System.out.println("Dinero retirado: " + dinero);
@@ -14,7 +14,7 @@ public class Cuenta {
             System.out.println("ERROR: Saldo insuficiente");
         }
     }
-    public void ingresar(Integer dinero){
+    public synchronized void ingresar(Integer dinero){
         if(this.saldo + dinero <= 500) {
             System.out.println("Saldo antiguo: " + this.saldo);
             System.out.println("Dinero agregado: " + dinero);
